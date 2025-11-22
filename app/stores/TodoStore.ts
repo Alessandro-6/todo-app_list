@@ -27,8 +27,15 @@ const items = [
   },
 ];
 
-export const useTodoStore = defineStore("todoStore", {
-  state: () => ({
-    todos: items,
-  }),
+export const useTodoStore = defineStore("todo", () => {
+  const todos = reactive(items);
+  const selected = ref("");
+
+  function setSelected(value: string) {
+    selected.value = value;
+  }
+
+  const active = computed(() => todos.filter((todo) => todo.active));
+  const completed = computed(() => todos.filter((todo) => !todo.active));
+  return { todos, selected, setSelected, active, completed };
 });

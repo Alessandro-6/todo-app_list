@@ -1,9 +1,5 @@
 <script setup lang="ts">
-const selected = ref<string>("");
-
-const setSelected = (e: any) => {
-  selected.value = e.target.innerText;
-};
+const todoStore = useTodoStore();
 </script>
 
 <template>
@@ -11,22 +7,22 @@ const setSelected = (e: any) => {
     <ul class="flex gap-4 text-sm font-semibold text-gray-600">
       <li class="mr-auto text-zinc-400 dark:text-purple-700">5 items left</li>
       <li
-        @click="setSelected"
-        :class="selected === 'All' && 'text-blue-500'"
+        @click="(e: any) => todoStore.setSelected(e.target.innerText)"
+        :class="todoStore.selected === 'All' && 'text-blue-500'"
         class="cursor-pointer transition-all dark:hover:text-purple-100"
       >
         All
       </li>
       <li
-        @click="setSelected"
-        :class="selected === 'Active' && 'text-blue-500'"
+        @click="(e: any) => todoStore.setSelected(e.target.innerText)"
+        :class="todoStore.selected === 'Active' && 'text-blue-500'"
         class="cursor-pointer transition-all dark:hover:text-purple-100"
       >
         Active
       </li>
       <li
-        @click="setSelected"
-        :class="selected === 'Completed' && 'text-blue-500'"
+        @click="(e: any) => todoStore.setSelected(e.target.innerText)"
+        :class="todoStore.selected === 'Completed' && 'text-blue-500'"
         class="mr-auto cursor-pointer transition-all dark:hover:text-purple-100"
       >
         Completed

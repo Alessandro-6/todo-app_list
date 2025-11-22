@@ -1,5 +1,10 @@
 <script setup lang="ts">
-const todoStore = useTodoStore();
+defineProps<{
+  todos: {
+    name: string;
+    active: boolean;
+  }[];
+}>();
 </script>
 
 <template>
@@ -7,7 +12,7 @@ const todoStore = useTodoStore();
     class="dark:bg-navy-900 dark:shadow-navy-950 rounded-sm bg-gray-50 shadow-2xl shadow-purple-300"
   >
     <li
-      v-for="item in todoStore.todos"
+      v-for="item in todos"
       class="flex h-14 w-full cursor-pointer items-center border-b border-b-gray-300 px-4 dark:border-b-purple-800"
     >
       <span
